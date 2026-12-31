@@ -73,3 +73,8 @@ if (navigator.clipboard) {
     setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
   });
 }
+
+const theme = $('theme');
+theme.querySelector(`[value="${window.THEME.get()}"]`).checked = true;
+theme.addEventListener('change', (event) => window.THEME.set(event.target.value));
+theme.hidden = false;

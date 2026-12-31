@@ -7,7 +7,9 @@
 <meta name="description" content="A real Chrome on your own server that you share with your AI agents. They ask before they use it. You allow, watch and take over.">
 <link rel="canonical" href="https://cobrowser.dev/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2563eb">
+<script src="theme.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cobrowser.dev/">
 <meta property="og:title" content="CoBrowser: one browser for you and your AI agents">
@@ -134,6 +136,11 @@ echo "page: $PAGE_PASSWORD   browser: $VNC_PASSWORD_OWN"</code></pre>
 
 <footer class="wide">
 <p><a href="https://github.com/cobrowser-ai/cobrowser">Source on GitHub</a><a href="https://github.com/cobrowser-ai/cobrowser/tree/main/docs">Docs</a><a href="https://github.com/cobrowser-ai/cobrowser/blob/main/LICENSE">GPL-3.0 licence</a></p>
+<fieldset class="theme" id="theme" hidden><legend>Colours</legend>
+<label><input type="radio" name="theme" value="system" checked>System</label>
+<label><input type="radio" name="theme" value="light">Light</label>
+<label><input type="radio" name="theme" value="dark">Dark</label>
+</fieldset>
 <p>Cobrowser is not made or endorsed by Google, Anthropic or Cobrowse.io. The demo is a real recording, with a made-up library and an agent that follows a script. This page has no trackers or cookies.</p>
 </footer>
 <script src="demo.js"></script>

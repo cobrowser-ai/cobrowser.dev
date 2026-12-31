@@ -18,6 +18,9 @@ json.dump({'allow': [pc(b['x'], W), pc(b['y'], H), pc(b['width'], W), pc(b['heig
 P
 echo "window.DEMO = $(cat demo.json);" > ../../docs/demo.js
 CROP=crop=1950:978:0:0
-ffmpeg -y -v error -f concat -safe 0 -i list.txt -vf "$CROP,fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 23 -tune animation -movflags +faststart -an ../../docs/demo.mp4
+# The frames are JPEG, with other ranges than video has: without this, light grey plays as white.
+COLOURS=scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709
+TAGS="-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709"
+ffmpeg -y -v error -f concat -safe 0 -i list.txt -vf "$CROP,fps=30,$COLOURS,format=yuv420p" $TAGS -c:v libx264 -preset slow -crf 23 -tune animation -movflags +faststart -an ../../docs/demo.mp4
 ffmpeg -y -v error -i start.png -vf "$CROP" -q:v 2 ../../docs/demo.jpg
 ls -l ../../docs/demo.*

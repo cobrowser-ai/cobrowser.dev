@@ -48,6 +48,20 @@ await Promise.all([(async () => {
   const { p, done } = await visit('nojs', { viewport: { width: 1000, height: 800 }, javaScriptEnabled: false });
   ok('without JavaScript the video has controls and the bar is away', (await p.locator('video[controls]').count()) === 1 && !(await p.locator('#bar').isVisible()));
   await done();
+})(), (async () => {
+  const { p, c, done } = await visit('dark', { viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+  const page = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor), DARK = 'rgb(16, 20, 31)', LIGHT = 'rgb(255, 255, 255)';
+  ok('dark device: dark', (await page()) === DARK);
+  await p.check('[value=light]'); ok('light chosen: light', (await page()) === LIGHT);
+  await p.reload(); ok('kept after a reload', (await page()) === LIGHT && (await p.isChecked('[value=light]')));
+  await p.check('[value=system]'); ok('back to system: dark', (await page()) === DARK);
+  await p.emulateMedia({ colorScheme: 'light' }); ok('the device switches: light', (await page()) === LIGHT);
+  await p.check('[value=dark]'); ok('dark chosen on a light device: dark', (await page()) === DARK && (await p.getAttribute('meta[name=theme-color]', 'content')) === '#1f50c8');
+  await done();
+})(), (async () => {
+  const { p, done } = await visit('dark-phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'dark' });
+  await p.tap('#yes'); await p.waitForTimeout(800); await p.screenshot({ path: `${out}/dark-phone-runs.png` });
+  await done();
 })()]);
 { const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto(U); await p.waitForTimeout(500); await p.screenshot({ path: `${out}/card.png` }); }
 await b.close(); server.close(); process.exit(bad ? 1 : 0);
