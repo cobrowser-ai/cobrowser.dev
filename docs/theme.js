@@ -10,11 +10,16 @@ window.THEME = {
       return 'system'; // storage is off
     }
   },
+  /** What shows: light or dark. */
+  now() {
+    const choice = document.documentElement.dataset.theme;
+    return choice ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  },
   apply(choice) {
     if (choice === 'system') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = choice;
-    const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.querySelector('meta[name=theme-color]').content = dark ? '#1f50c8' : '#2563eb';
+    document.querySelector('meta[name=theme-color]').content = this.now() === 'dark' ? '#1f50c8' : '#2563eb';
+    document.dispatchEvent(new Event('theme'));
   },
   set(choice) {
     try {

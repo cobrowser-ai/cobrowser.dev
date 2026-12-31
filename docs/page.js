@@ -1,7 +1,11 @@
 // The demo asks for access, as an agent does: it plays only once you allow it.
 const $ = (id) => document.getElementById(id);
-const video = $('video'), demo = $('demo'), spot = $('spot'), yes = $('yes'), no = $('no');
-const { allow, steps } = window.DEMO;
+const demo = $('demo'), spot = $('spot'), yes = $('yes'), no = $('no');
+// Made here, so that a dark page does not load the light one first.
+const video = document.createElement('video');
+Object.assign(video, { id: 'video', width: 1950, height: 978, muted: true, playsInline: true, preload: 'metadata' });
+video.setAttribute('aria-label', 'A recording of Cobrowser: an agent asks for access, opens a library’s website, waits while you sign in, and renews two books.');
+let steps = {};
 const SAYS = {
   asks: 'An agent wants to renew your library books. It can do nothing until you say so.',
   denied: 'Denied. The agent is told no, and still can’t do anything.',
@@ -54,8 +58,24 @@ no.addEventListener('click', () => { show('denied'); say('denied'); yes.focus();
 video.addEventListener('timeupdate', tick);
 video.addEventListener('ended', () => { show('end'); say('end'); });
 
-video.controls = false;
-['--x', 'top', '--w', 'height'].forEach((name, i) => spot.style.setProperty(name, `${allow[i]}%`));
+/** The recording that goes with the page's colours. One that is going on goes on in the other, at the same step. */
+function use(scheme) {
+  if (video.dataset.scheme === scheme) return;
+  const { state } = demo.dataset, now = video.currentTime, before = steps;
+  const { allow, steps: next } = window.DEMO[scheme];
+  video.dataset.scheme = scheme;
+  video.poster = `demo-${scheme}.jpg`;
+  video.src = `demo-${scheme}.mp4`;
+  steps = next;
+  ['--x', 'top', '--w', 'height'].forEach((name, i) => spot.style.setProperty(name, `${allow[i]}%`));
+  if (!['runs', 'stopped', 'end'].includes(state)) return;
+  const step = Object.keys(before).findLast((name) => now >= before[name]) ?? 'allow';
+  video.currentTime = next[step] + Math.min(now - before[step], 1);
+  if (state === 'runs') video.play().catch(() => {});
+}
+use(window.THEME.now());
+document.addEventListener('theme', () => use(window.THEME.now()));
+$('screen').prepend(video);
 $('bar').hidden = false;
 show('asks');
 say('asks');

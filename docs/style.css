@@ -35,7 +35,7 @@ h1{font-size:clamp(2.75rem,5.5vw,4.9rem);line-height:.98;font-weight:800;letter-
 
 /* The demo has the logo's outline. */
 .demo{border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--page);color:var(--ink)}
-.screen{position:relative}
+.screen{position:relative;aspect-ratio:1950/978}
 .screen video{display:block;width:100%;height:auto;aspect-ratio:1950/978}
 #spot{position:absolute;left:calc(var(--x)*var(--zoom,1));width:calc(var(--w)*var(--zoom,1));border:0;padding:0;background:none;border-radius:6px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--agent)}
 #spot:hover{box-shadow:0 0 0 3px #fff,0 0 0 10px var(--agent)}
@@ -102,7 +102,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;color:var(--
 .bar{flex-direction:column;align-items:stretch;min-height:12.5rem;justify-content:space-between}
 .acts button{flex:1}
 /* Too small to read as a whole: it shows the side where it happens. */
-.screen{--zoom:2.492} /* 1950/978 over 4/5: how much wider the picture is than its frame */
+.screen{--zoom:2.492;aspect-ratio:4/5} /* 1950/978 over 4/5: how much wider the picture is than its frame */
 .screen video{aspect-ratio:4/5;object-fit:cover;object-position:0 0;transition:object-position .5s}
 [data-step=sign-in] video,[data-step=renew] video,[data-step=history] video{object-position:43% 0}
 #copy{position:static;display:block;margin:1rem 1rem 0 auto}

@@ -1,6 +1,6 @@
 // Records the homepage's video: the user's page, with an agent (agent.mjs) and
 // a user (this script's mouse and keyboard) on it. Run ./up.sh first.
-//   node record.mjs   writes .work/frames, .work/story.json and .work/start.png
+//   node record.mjs [light|dark]   writes .work/frames, .work/story.json and .work/start.png
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -11,11 +11,12 @@ const work = (p) => new URL(`.work/${p}`, import.meta.url).pathname;
 const env = Object.fromEntries(readFileSync(work('env'), 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/)));
 const URL_ = 'http://localhost:18930', SITE = 'https://brookfield-library.example';
 // 1440 x 674 shows the browser's screen without bars; its right and bottom edge, outside Chrome, are cut off.
+const SCHEME = process.argv[2] === 'dark' ? 'dark' : 'light';
 const VIEW = { width: 1440, height: 674 }, SCALE = 1.5;
 
 // Chrome's own scale: a screencast ignores the emulated one.
 const browser = await chromium.launch({ channel: 'chrome', args: [`--force-device-scale-factor=${SCALE}`] });
-const context = await browser.newContext({ viewport: null });
+const context = await browser.newContext({ viewport: null, colorScheme: SCHEME });
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
 {
@@ -35,7 +36,7 @@ await page.keyboard.press('Enter');
 const view = page.frameLocator('#browser');
 await view.locator('#noVNC_password_input').fill(env.VNC_PASSWORD_OWN);
 await page.keyboard.press('Enter');
-await wait(2500);
+await wait(SCHEME === 'dark' ? 9000 : 2500); // Chrome restarts to turn dark
 
 // The user's cursor, which a recording does not have by itself.
 await page.evaluate(() => {
@@ -130,7 +131,7 @@ for (let i = 0; i < 40; i++) { await page.mouse.wheel(0, 34); await wait(45); }
 await wait(1800);
 step('end');
 await cdp.send('Page.stopScreencast');
-writeFileSync(work('story.json'), JSON.stringify({ view: VIEW, scale: SCALE, allow: box, t0, steps: steps.map((s) => ({ ...s, t: +(s.t - t0).toFixed(2) })), frames }, null, 1));
+writeFileSync(work('story.json'), JSON.stringify({ scheme: SCHEME, view: VIEW, scale: SCALE, allow: box, t0, steps: steps.map((s) => ({ ...s, t: +(s.t - t0).toFixed(2) })), frames }, null, 1));
 await page.screenshot({ path: work('end.png') });
 await browser.close();
 console.log(frames.length, 'frames', steps.map((s) => `${s.name} ${(s.t - t0).toFixed(1)}`).join(', '));

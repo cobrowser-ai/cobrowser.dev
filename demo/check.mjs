@@ -1,9 +1,10 @@
 // Opens the homepage in Chrome, desktop and phone, and tries the demo and Copy.
 //   node check.mjs <directory for the pictures> [address]
 import { createRequire } from 'node:module'; import { homedir } from 'node:os';
-import http from 'node:http'; import { createReadStream, statSync } from 'node:fs'; import { extname, join } from 'node:path';
+import http from 'node:http'; import { createReadStream, readFileSync, statSync } from 'node:fs'; import { extname, join } from 'node:path';
 const { chromium } = createRequire(process.env.PATCHRIGHT ?? `${homedir()}/dev/agent-browser/mcp/`)('patchright');
 const [out, address] = process.argv.slice(2), root = new URL('../docs/', import.meta.url).pathname;
+const DEMO = JSON.parse(readFileSync(join(root, 'demo.js'), 'utf8').replace(/^window.DEMO = |;\s*$/g, ''));
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => {
   const f = join(root, q.url === '/' ? 'index.html' : new URL(q.url, 'http://x').pathname); let size;
@@ -52,7 +53,12 @@ await Promise.all([(async () => {
   const { p, c, done } = await visit('dark', { viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
   const page = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor), DARK = 'rgb(16, 20, 31)', LIGHT = 'rgb(255, 255, 255)';
   ok('dark device: dark', (await page()) === DARK);
-  await p.check('[value=light]'); ok('light chosen: light', (await page()) === LIGHT);
+  const film = () => p.evaluate(() => { const v = document.getElementById('video'); return `${v.dataset.scheme} ${v.currentSrc.split('/').pop()} ${v.paused ? 'still' : 'plays'}`; });
+  ok('the demo is dark: ' + (await film()), (await film()) === 'dark demo-dark.mp4 still');
+  await p.click('#spot'); await p.waitForTimeout(1500); await p.evaluate((at) => { document.getElementById('video').currentTime = at; }, DEMO.dark.steps['sign-in'] + 0.5); await p.waitForTimeout(700);
+  await p.screenshot({ path: `${out}/dark-runs.png` });
+  await p.check('[value=light]'); await p.waitForTimeout(1200); ok('light chosen: light', (await page()) === LIGHT);
+  ok('the demo goes on in light, same step: ' + (await film()) + ', ' + (await p.textContent('#caption')), (await film()) === 'light demo-light.mp4 plays' && /sign in yourself/.test(await p.textContent('#caption')));
   await p.reload(); ok('kept after a reload', (await page()) === LIGHT && (await p.isChecked('[value=light]')));
   await p.check('[value=system]'); ok('back to system: dark', (await page()) === DARK);
   await p.emulateMedia({ colorScheme: 'light' }); ok('the device switches: light', (await page()) === LIGHT);

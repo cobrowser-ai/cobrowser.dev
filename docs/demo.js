@@ -1,1 +1,1 @@
-window.DEMO = {"allow": [2.522, 54.239, 11.792, 6.033], "steps": {"allow": 0, "open": 1.17, "ask": 4.13, "sign-in": 6.73, "renew": 15.43, "done": 22.79, "history": 25.01, "end": 33.18}};
+window.DEMO = {"dark": {"allow": [2.522, 54.239, 11.792, 6.033], "steps": {"allow": 0, "open": 1.37, "ask": 4.55, "sign-in": 7.15, "renew": 16.16, "done": 23.56, "history": 25.77, "end": 34.85}}, "light": {"allow": [2.522, 54.239, 11.792, 6.033], "steps": {"allow": 0, "open": 1.37, "ask": 4.52, "sign-in": 7.12, "renew": 16.28, "done": 23.6, "history": 25.83, "end": 34.27}}};

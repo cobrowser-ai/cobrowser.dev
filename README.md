@@ -14,8 +14,8 @@ that does too. To make it again, for a newer version say:
 
 ```bash
 demo/up.sh            # Cobrowser and the library, in containers of their own
-node demo/record.mjs  # about 45 seconds
-demo/encode.sh        # docs/demo.mp4, demo.jpg and demo.js
+node demo/record.mjs light  # about 45 seconds; then all of it again with dark
+demo/encode.sh        # docs/demo-light.mp4, its still, and demo.js
 demo/up.sh down
 node demo/check.mjs /tmp   # tries the page, and leaves pictures of it
 ```

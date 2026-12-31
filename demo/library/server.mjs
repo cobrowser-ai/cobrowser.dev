@@ -24,6 +24,8 @@ label{display:block;font-weight:600;margin:0 0 20px}input{display:block;width:48
 input:focus{outline:3px solid #9fcbb5;border-color:#234a3a}
 li{display:flex;align-items:center;gap:24px;padding:18px 0;border-top:1px solid #d5dfda}ul{list-style:none;margin:0;padding:0}
 li i{width:62px;height:88px;border-radius:3px;flex:none}li div{flex:1}li b{font-size:28px;display:block}.late{color:#a5301c;font-weight:600}.ok{color:#1d6b45;font-weight:600}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#141b18;color:#e6eeea}header{background:#1d3f31}.b,button{background:#8fd0b0;color:#10231b}
+input{background:#1d2622;color:#e6eeea;border-color:#5d7268}input:focus{outline-color:#3d7a5e;border-color:#8fd0b0}li{border-color:#2e3b35}.late{color:#ff9a86}.ok{color:#8fd0b0}}
 </style><header><b>Brookfield Library</b><nav><a href="/">Catalogue</a><a href="/">Opening hours</a>${inside ? '<a href="/loans">My loans</a>' : '<a href="/sign-in">Sign in</a>'}</nav></header><main>${body}</main></html>`;
 const signIn = (wrong) => page('Sign in | Brookfield Library', `<h1>Sign in</h1><p>${wrong ? 'That is not right. Try again.' : 'Use the number on your library card.'}</p>
 <form method="post" action="/sign-in"><label>Card number<input name="number" autocomplete="off" autofocus></label><label>Password<input name="password" type="password"></label><button>Sign in</button></form>`);
