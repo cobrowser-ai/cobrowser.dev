@@ -2,7 +2,7 @@
 //   node check.mjs <directory for the pictures> [address]
 import { createRequire } from 'node:module'; import { homedir } from 'node:os';
 import http from 'node:http'; import { createReadStream, readFileSync, statSync } from 'node:fs'; import { extname, join } from 'node:path';
-const { chromium } = createRequire(process.env.PATCHRIGHT ?? `${homedir()}/dev/agent-browser/mcp/`)('patchright');
+const { chromium } = createRequire(process.env.PATCHRIGHT ?? `${homedir()}/dev/cobrowser/mcp/`)('patchright');
 const [out, address] = process.argv.slice(2), root = new URL('../docs/', import.meta.url).pathname;
 const DEMO = JSON.parse(readFileSync(join(root, 'demo.js'), 'utf8').replace(/^window.DEMO = |;\s*$/g, ''));
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -23,6 +23,7 @@ async function visit(name, options) {
   await p.screenshot({ path: `${out}/${name}-top.png` });
   await p.screenshot({ path: `${out}/${name}-full.png`, fullPage: true });
   ok(`${name}: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  ok(`${name}: the demo's buttons fit`, await p.evaluate(() => { const r = document.getElementById('demo').getBoundingClientRect(); return [...document.querySelectorAll('.acts button')].every((b) => b.getBoundingClientRect().right <= r.right); }));
   return { p, c, done: async () => { ok(`${name}: no errors ${errors.join(' ')}`, !errors.length); ok(`${name}: only its own host (${[...hosts]})`, hosts.size === 1); await c.close(); } };
 }
 await Promise.all([(async () => {

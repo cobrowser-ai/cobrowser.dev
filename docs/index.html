@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ?v= goes up when these files change: browsers keep them for 10 minutes. -->
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -43,7 +43,7 @@
 </div>
 <div class="bar" id="bar" hidden>
 <p id="caption" role="status"></p>
-<div class="acts"><button id="yes" type="button" class="yes">Allow access</button><button id="no" type="button" class="no">Deny</button></div>
+<div class="acts"><button id="yes" type="button" class="yes">Run with my profile</button><button id="no" type="button" class="no">Deny access</button></div>
 </div>
 </section>
 </div>
@@ -52,7 +52,7 @@
 <h2 id="turns-title">You take turns</h2>
 <ol>
 <li><p class="agent"><span class="who">The agent </span>asks to open your library’s website, and says why.</p>
-<p class="you"><span class="who">You </span>click <b>Allow access</b>. Until you do, it can’t open, read or click anything.</p></li>
+<p class="you"><span class="who">You </span>click <b>Run with my profile</b>, or give it an empty private window. Until you do, it can’t open, read or click anything.</p></li>
 <li><p class="agent"><span class="who">The agent </span>gets to the sign-in page, stops there, and asks you to sign in.</p>
 <p class="you"><span class="who">You </span>sign in yourself. It is kept off the page while you type your password.</p></li>
 <li><p class="agent"><span class="who">The agent </span>carries on, and renews the two books that are due.</p>
@@ -80,6 +80,7 @@
 <div>
 <h3>What it holds back</h3>
 <ul>
+<li>In a private window an agent is signed in nowhere, and the window is wiped afterwards.</li>
 <li>Email, banks, government sites and password managers are blocked.</li>
 <li>Web pages in it can’t reach the other devices in your home.</li>
 <li>It never answers an “are you human” check. It asks you.</li>
@@ -89,7 +90,7 @@
 <div>
 <h3>What it can’t promise</h3>
 <ul>
-<li>You allow an agent, not each step. It can use every site you are signed in to there, except the blocked ones.</li>
+<li>You allow an agent, not each step. With your profile it can use every site you are signed in to there, except the blocked ones.</li>
 <li>A web page can try to talk an agent into something. Sign in only where you can live with that.</li>
 <li>The history has pictures of your accounts. It stays on your server, for 7 days unless you change that.</li>
 </ul>
@@ -104,7 +105,7 @@
 <div class="cols">
 <div>
 <p>You need Docker on a 64-bit Intel or AMD machine, with up to 4&nbsp;GB of memory to spare.</p>
-<p>Paste this in a terminal. It makes the passwords for you and prints them.</p>
+<p>Paste this in a terminal. It makes the token and your password, and prints the password: you log in with it.</p>
 <p>The first start takes a few minutes: it downloads Chrome from Google. By using it you agree to <a href="https://www.google.com/chrome/terms/">Google’s terms</a>.</p>
 <p>Then open <b>localhost:8930</b>, and ask Claude Code to open a page with Cobrowser.</p>
 <p>To use it from all your devices, put it <a href="https://github.com/cobrowser-ai/cobrowser/blob/main/docs/truenas.md">on a home server</a>.</p>
@@ -113,11 +114,10 @@
 <button id="copy" type="button" hidden>Copy</button>
 <pre tabindex="0" aria-label="Commands"><code id="commands">export MCP_TOKEN=$(openssl rand -hex 32)
 export PAGE_PASSWORD=$(openssl rand -hex 12)
-export VNC_PASSWORD_OWN=$(openssl rand -hex 4)
 
 docker run -d --name cobrowser --shm-size 512m \
   --cap-add NET_ADMIN --security-opt seccomp=unconfined \
-  -e MCP_TOKEN -e PAGE_PASSWORD -e VNC_PASSWORD_OWN \
+  -e MCP_TOKEN -e PAGE_PASSWORD \
   -e PUBLIC_URL=http://localhost:8930 \
   -e BROWSER_TIMEZONE=Europe/London \
   -e BROWSER_LANGUAGES=en-GB,en \
@@ -128,7 +128,7 @@ claude mcp add --scope user --transport http cobrowser \
   http://localhost:8930/mcp \
   --header "Authorization: Bearer $MCP_TOKEN"
 
-echo "page: $PAGE_PASSWORD   browser: $VNC_PASSWORD_OWN"</code></pre>
+echo "Your page's password: $PAGE_PASSWORD"</code></pre>
 </div>
 </div>
 </div>
@@ -144,7 +144,7 @@ echo "page: $PAGE_PASSWORD   browser: $VNC_PASSWORD_OWN"</code></pre>
 </fieldset>
 <p>Cobrowser is not made or endorsed by Google, Anthropic or Cobrowse.io. The demo is a real recording, with a made-up library and an agent that follows a script. This page has no trackers or cookies.</p>
 </footer>
-<script src="demo.js?v=3"></script>
-<script src="page.js?v=2"></script>
+<script src="demo.js?v=4"></script>
+<script src="page.js?v=3"></script>
 </body>
 </html>

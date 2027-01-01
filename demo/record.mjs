@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { connectAgent } from './agent.mjs';
 
-const { chromium } = createRequire(process.env.PATCHRIGHT ?? `${homedir()}/dev/agent-browser/mcp/`)('patchright');
+const { chromium } = createRequire(process.env.PATCHRIGHT ?? `${homedir()}/dev/cobrowser/mcp/`)('patchright');
 const work = (p) => new URL(`.work/${p}`, import.meta.url).pathname;
 const env = Object.fromEntries(readFileSync(work('env'), 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/)));
 const URL_ = 'http://localhost:18930', SITE = 'https://brookfield-library.example';
@@ -18,6 +18,8 @@ const VIEW = { width: 1440, height: 674 }, SCALE = 1.5;
 const browser = await chromium.launch({ channel: 'chrome', args: [`--force-device-scale-factor=${SCALE}`] });
 const context = await browser.newContext({ viewport: null, colorScheme: SCHEME });
 const page = await context.newPage();
+// On New Year's Eve and Day fireworks lie over the browser until the first click: as if seen already.
+await context.addInitScript(() => { try { localStorage.setItem('nye', new Date().toDateString()); } catch {} });
 const cdp = await context.newCDPSession(page);
 {
   const { windowId } = await cdp.send('Browser.getWindowForTarget');
@@ -34,8 +36,7 @@ await page.goto(URL_);
 await page.fill('input[type=password]', env.PAGE_PASSWORD);
 await page.keyboard.press('Enter');
 const view = page.frameLocator('#browser');
-await view.locator('#noVNC_password_input').fill(env.VNC_PASSWORD_OWN);
-await page.keyboard.press('Enter');
+await view.locator('html.noVNC_connected').waitFor({ state: 'attached' });
 await wait(SCHEME === 'dark' ? 9000 : 2500); // Chrome restarts to turn dark
 
 // The user's cursor, which a recording does not have by itself.
@@ -70,9 +71,9 @@ await put(760, 560); at = { x: 760, y: 560 };
 const agent = await connectAgent(`${URL_}/mcp`, env.MCP_TOKEN);
 const act = async (name, args) => { const r = await agent(name, args); console.log(name, r.error ? 'ERROR' : 'ok', r.text.slice(0, 90).replaceAll('\n', ' | ')); if (r.error) throw new Error(r.text); return r; };
 await agent('browser_open', { url: SITE, why: 'To find your loans' });
-const allowed = agent('wait_for_access', { title: 'Renew my library books' });
+const allowed = agent('wait_for_access', { title: 'Renew my library books', accounts: 'Your library, to renew your loans' });
 await wait(1800);
-const allow = page.getByRole('button', { name: 'Allow access' });
+const allow = page.getByRole('button', { name: 'Run with my profile' });
 const box = await allow.boundingBox();
 await page.evaluate(() => { document.getElementById('you').style.display = 'none'; });
 await page.screenshot({ path: work('start.png') });

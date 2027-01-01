@@ -20,7 +20,6 @@ chmod 644 "$W/ca.json" "$W/certs/"*
 cat > "$W/env" <<ENV
 MCP_TOKEN=$(openssl rand -hex 32)
 PAGE_PASSWORD=$(openssl rand -hex 12)
-VNC_PASSWORD_OWN=$(openssl rand -hex 4)
 LIBRARY_PASSWORD=$(openssl rand -hex 5)
 ENV
 chmod 600 "$W/env"

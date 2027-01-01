@@ -10,7 +10,7 @@ const SAYS = {
   asks: 'An agent wants to renew your library books. It can do nothing until you say so.',
   denied: 'Denied. The agent is told no, and still can’t do anything.',
   stopped: 'Stopped, at once. The agent can do nothing more until you allow it again.',
-  allow: 'You allow it.',
+  allow: 'You let it run with your profile, where your sign-ins are kept.',
   open: 'It opens the library’s website. On the left you see what it does, and why.',
   ask: 'It needs an account, so it stops and asks you to sign in.',
   'sign-in': 'You sign in yourself. While you type your password, the agent is kept off the page.',
@@ -29,7 +29,7 @@ function say(what) {
 }
 function show(state) {
   demo.dataset.state = state;
-  yes.textContent = { asks: 'Allow access', denied: 'Allow access', runs: 'Stop access', stopped: 'Allow access', end: 'Play again' }[state];
+  yes.textContent = { asks: 'Run with my profile', denied: 'Run with my profile', runs: 'Stop access', stopped: 'Run with my profile', end: 'Play again' }[state];
   no.hidden = state !== 'asks';
   spot.hidden = !(state === 'asks' || state === 'denied');
 }
