@@ -15,15 +15,15 @@
 <meta property="og:title" content="CoBrowser: one browser for you and your AI agents">
 <meta property="og:description" content="A real Chrome on your own server. Agents ask before they use it. You allow, watch and take over.">
 <!-- ?v= goes up when the picture changes: sites that show it keep the old one. -->
-<meta property="og:image" content="https://cobrowser.dev/card.png?v=2">
+<meta property="og:image" content="https://cobrowser.dev/card.png?v=3">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="One browser for you and your AI agents. In a browser window an agent asks: Can I order your usual pizza? You choose Run with my profile or Deny access.">
+<meta property="og:image:alt" content="One browser for you and your AI agents. A card in a browser window says: Order my usual pizza, my-agent asks for access. Its buttons are Run in private window, Run with my profile and Deny access.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ?v= goes up when these files change: browsers keep them for 10 minutes. -->
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -42,7 +42,7 @@
 </div>
 <section class="wide demo" id="demo" data-state="asks" aria-label="Demo">
 <div class="screen" id="screen">
-<noscript><video src="demo-light.mp4" poster="demo-light.jpg" width="1950" height="978" muted playsinline controls preload="metadata" aria-label="A recording of Cobrowser: an agent asks for access, opens a library’s website, waits while you sign in, and renews two books."></video></noscript>
+<noscript><video src="demo-light.mp4" poster="demo-light.jpg" width="1950" height="978" muted playsinline controls preload="metadata" aria-label="A recording of Cobrowser: an agent asks for access, opens a pizzeria’s website, waits while you sign in, and orders your usual pizza."></video></noscript>
 <button id="spot" type="button" tabindex="-1" aria-hidden="true" hidden></button>
 </div>
 <div class="bar" id="bar" hidden>
@@ -55,11 +55,11 @@
 <section class="wide turns" aria-labelledby="turns-title">
 <h2 id="turns-title">You take turns</h2>
 <ol>
-<li><p class="agent"><span class="who">The agent </span>asks to open your library’s website, and says why.</p>
+<li><p class="agent"><span class="who">The agent </span>asks to open your pizzeria’s website, and says why.</p>
 <p class="you"><span class="who">You </span>click <b>Run with my profile</b>, or give it an empty private window. Until you do, it can’t open, read or click anything.</p></li>
 <li><p class="agent"><span class="who">The agent </span>gets to the sign-in page, stops there, and asks you to sign in.</p>
 <p class="you"><span class="who">You </span>sign in yourself. It is kept off the page while you type your password.</p></li>
-<li><p class="agent"><span class="who">The agent </span>carries on, and renews the two books that are due.</p>
+<li><p class="agent"><span class="who">The agent </span>carries on, and orders what you usually have.</p>
 <p class="you"><span class="who">You </span>watch it live, or don’t. When you click or type, it waits. <b>Stop access</b> ends it at once.</p></li>
 <li><p class="agent"><span class="who">The agent </span>says it is finished, and that ends its access.</p>
 <p class="you"><span class="who">You </span>look back at what it did, step by step, with pictures.</p></li>
@@ -146,9 +146,9 @@ echo "Your page's password: $PAGE_PASSWORD"</code></pre>
 <label><input type="radio" name="theme" value="light">Light</label>
 <label><input type="radio" name="theme" value="dark">Dark</label>
 </fieldset>
-<p>Cobrowser is not made or endorsed by Google, Anthropic or Cobrowse.io. The demo is a real recording, with a made-up library and an agent that follows a script. This page has no trackers or cookies.</p>
+<p>Cobrowser is not made or endorsed by Google, Anthropic or Cobrowse.io. The demo is a real recording, with a made-up pizzeria and an agent that follows a script. This page has no trackers or cookies.</p>
 </footer>
-<script src="demo.js?v=4"></script>
-<script src="page.js?v=3"></script>
+<script src="demo.js?v=5"></script>
+<script src="page.js?v=4"></script>
 </body>
 </html>

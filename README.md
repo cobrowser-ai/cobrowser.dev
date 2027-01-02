@@ -8,12 +8,12 @@ To look at it: `cd docs && python3 -m http.server 8000`.
 
 ## The demo
 
-A recording of Cobrowser's released image, with a made-up library
-(`demo/library/`), an agent that follows a script (`demo/agent.mjs`) and a user
+A recording of Cobrowser's released image, with a made-up pizzeria
+(`demo/pizzeria/`), an agent that follows a script (`demo/agent.mjs`) and a user
 that does too. To make it again, for a newer version say:
 
 ```bash
-demo/up.sh            # Cobrowser and the library, in containers of their own
+demo/up.sh            # Cobrowser and the pizzeria, in containers of their own
 node demo/record.mjs light  # about 45 seconds; then all of it again with dark
 demo/encode.sh        # docs/demo-light.mp4, its still, and demo.js
 demo/up.sh down

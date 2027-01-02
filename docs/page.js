@@ -4,20 +4,20 @@ const demo = $('demo'), spot = $('spot'), yes = $('yes'), no = $('no');
 // Made here, so that a dark page does not load the light one first.
 const video = document.createElement('video');
 Object.assign(video, { id: 'video', width: 1950, height: 978, muted: true, playsInline: true, preload: 'metadata' });
-video.setAttribute('aria-label', 'A recording of Cobrowser: an agent asks for access, opens a library’s website, waits while you sign in, and renews two books.');
+video.setAttribute('aria-label', 'A recording of Cobrowser: an agent asks for access, opens a pizzeria’s website, waits while you sign in, and orders your usual pizza.');
 let steps = {};
 const SAYS = {
-  asks: 'An agent wants to renew your library books. It can do nothing until you say so.',
+  asks: 'An agent wants to order your usual pizza. It can do nothing until you say so.',
   denied: 'Denied. The agent is told no, and still can’t do anything.',
   stopped: 'Stopped, at once. The agent can do nothing more until you allow it again.',
   allow: 'You let it run with your profile, where your sign-ins are kept.',
-  open: 'It opens the library’s website. On the left you see what it does, and why.',
+  open: 'It opens the pizzeria’s website. On the left you see what it does, and why.',
   ask: 'It needs an account, so it stops and asks you to sign in.',
   'sign-in': 'You sign in yourself. While you type your password, the agent is kept off the page.',
-  renew: 'It carries on, and renews the two books that are due.',
+  order: 'It carries on, and orders what you usually have.',
   done: 'It is finished, so its access ends.',
   history: 'You look back at what it did, with pictures.',
-  end: 'That was all of it. The books are renewed, and the agent never had your password.',
+  end: 'That was all of it. Your pizza is in the oven, and the agent never had your password.',
 };
 let said = '';
 function say(what) {
