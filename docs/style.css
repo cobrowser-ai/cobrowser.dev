@@ -104,7 +104,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;color:var(--
 /* Too small to read as a whole: it shows the side where it happens. */
 .screen{--zoom:2.492;aspect-ratio:4/5} /* 1950/978 over 4/5: how much wider the picture is than its frame */
 .screen video{aspect-ratio:4/5;object-fit:cover;object-position:0 0;transition:object-position .5s}
-[data-step=sign-in] video,[data-step=order] video,[data-step=history] video{object-position:43% 0}
+[data-step=sign-in] video,[data-step=save] video,[data-step=history] video{object-position:43% 0}
 #copy{position:static;display:block;margin:1rem 1rem 0 auto}
 .code pre{padding-top:.75rem}
 .turns li{display:block}
