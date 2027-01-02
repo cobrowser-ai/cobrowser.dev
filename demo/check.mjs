@@ -70,5 +70,4 @@ await Promise.all([(async () => {
   await p.tap('#yes'); await p.waitForTimeout(800); await p.screenshot({ path: `${out}/dark-phone-runs.png` });
   await done();
 })()]);
-{ const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto(U); await p.waitForTimeout(500); await p.screenshot({ path: `${out}/card.png` }); }
 await b.close(); server.close(); process.exit(bad ? 1 : 0);

@@ -24,6 +24,11 @@ It takes Docker, ffmpeg, Google Chrome, and
 [patchright](https://www.npmjs.com/package/patchright): `PATCHRIGHT` is the
 folder it is installed in.
 
+## The picture for shared links
+
+`docs/card.png` is made of `demo/card.html`: `node demo/card.mjs`. When it
+changes, raise `?v=` at `og:image` in `docs/index.html`.
+
 ## License
 
 [GPL-3.0](LICENSE). The fonts in `docs/fonts/` are under the SIL Open Font
